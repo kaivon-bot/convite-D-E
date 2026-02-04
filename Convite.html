@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Diana & Elisio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Segoe UI', sans-serif;
+            background-image: url(../html/fotos/IMG_0617.jpeg);
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Parte esquerda: foto */
+        .left {
+            flex: 1;
+            background-image: url('../html/fotos/IMG_0617.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Parte direita: conteúdo */
+        .right {
+            flex: 1;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 30px;
+            text-align: center;
+            color: #000; /* Conteúdo em preto */
+        }
+
+        /* Título */
+        .right h1 {
+            font-size: 48px; /* tamanho maior */
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        /* Botões */
+        .buttons a {
+            display: inline-block;
+            padding: 16px 30px; /* um pouco maior */
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            transition: 0.3s;
+            font-size: 18px; /* aumenta texto dos botões */
+        }
+
+        .btn-primary {
+            background: #6a5cff;
+            color: #fff;
+        }
+
+        .btn-outline {
+            border: 2px solid #6a5cff;
+            color: #6a5cff;
+        }
+
+        .btn-primary:hover {
+            background: #5750d4;
+        }
+
+        .btn-outline:hover {
+            background: #6a5cff;
+            color: #fff;
+        }
+
+        /* Relógio */
+        #countdown {
+            font-size: 36px; /* maior destaque */
+            margin: 30px 0;
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Texto bíblico */
+        .biblical-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px; /* maior destaque */
+            color: #000;
+            line-height: 1.6;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+            .left, .right {
+                flex: none;
+                height: 50vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left"></div>
+        <div class="right">
+            <h1>Diana & Elisio</h1>
+            <div class="buttons">
+                <a href="https://chat.whatsapp.com/GPjnp8WT54kHwSl31grmQE" class="btn-primary" target="_blank">Confirmar Presença</a>
+                <a href="https://www.google.com/maps/dir/-25.9457024,32.5615616/Mercado+Muhalaze,+6GC9%2BWRQ,+Matola/@-25.861887,32.4701066,12z/data=!3m1!4b1!4m9!4m8!1m1!4e1!1m5!1m1!1s0x1ee68d460e278c57:0x6cc0e925542cddd9!2m2!1d32.519595!2d-25.777691?entry=ttu&g_ep=EgoyMDI2MDIwMS4wIKXMDSoASAFQAw%3D%3D" class="btn-outline" target="_blank">Local do Evento</a>
+            </div>
+            <div id="countdown"></div>
+            <div class="biblical-text">
+                “O amor é paciente, o amor é bondoso. Não inveja, não se vangloria, não se orgulha.<br>
+                Não maltrata, não procura seus interesses, não se irrita facilmente, não guarda rancor.<br>
+                O amor não se alegra com a injustiça, mas se alegra com a verdade.<br>
+                Tudo sofre, tudo crê, tudo espera, tudo suporta.”<br>
+                <strong>1 Coríntios 13:4-7</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Música -->
+    <audio id="bg-music" autoplay loop>
+        <source src="../html/musica/edsheeran._-_photograph_(mp3.pm).mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Relógio regressivo
+        const countdown = document.getElementById('countdown');
+        const targetDate = new Date("April 4, 2026 00:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdown.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+            if (distance < 0) {
+                countdown.innerHTML = "O grande dia chegou!";
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Música no primeiro clique (para navegadores que bloqueiam autoplay)
+        document.addEventListener('click', function() {
+            const music = document.getElementById('bg-music');
+            music.volume = 0.6;
+            music.play();
+        }, { once: true });
+    </script>
+</body>
+</html>
